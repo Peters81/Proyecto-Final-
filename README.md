@@ -224,13 +224,13 @@ En MySQL Workbench, ingresar con una cuenta autorizada para instalar el esquema 
 | Orden | Archivo |
 | --- | --- |
 | 1 | `01_base.sql` |
-| 2 | `04_ampliacion.sql` |
-| 3 | `05_privilegios.sql` |
-| 4 | `07_actualizacion_final.sql` |
-| 5 | `08_correcciones_entrega.sql` |
-| 6 | `09_expedientes.sql` |
+| 2 | `02_ampliacion.sql` |
+| 3 | `03_privilegios.sql` |
+| 4 | `04_actualizacion_final.sql` |
+| 5 | `05_correcciones_entrega.sql` |
+| 6 | `06_expedientes.sql` |
 
-Si ya se tiene instalada la versión anterior con los scripts hasta el 08, realizar un respaldo y ejecutar únicamente `09_expedientes.sql`. No recrear la base si contiene datos que se necesitan conservar.
+Si ya se ejecutó el antiguo `08_correcciones_entrega.sql` (ahora `05_correcciones_entrega.sql`) y todavía no se instaló el módulo de expedientes, realizar un respaldo y ejecutar únicamente `06_expedientes.sql`. Si los seis scripts ya fueron aplicados, no volver a ejecutarlos solo por el cambio de nombres. No recrear la base si contiene datos que se necesitan conservar.
 
 ### 3. Configurar y ejecutar
 
