@@ -2,7 +2,7 @@
 
 Proyecto semestral de **Herramienta de Programación Aplicada III (HPA3)**. Clínica Vital es una aplicación web desarrollada en C# con ASP.NET Core y MySQL que permite gestionar los procesos administrativos y médicos de una clínica desde una misma plataforma, con acceso por roles, firmas digitales y control de integridad de los registros.
 
-![Página principal de Clínica Vital](docs/capturas/principal.png)
+![Página principal de Clínica Vital](docs/1.capturas/principal.png)
 
 ## 🩷 Información del proyecto
 
