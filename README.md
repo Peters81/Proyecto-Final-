@@ -270,7 +270,7 @@ Las comprobaciones se realizan con información ficticia. El archivo [PRUEBAS_EN
 La documentación técnica incluye requisitos funcionales y no funcionales, reglas de negocio, casos de uso, diagramas de clases, componentes, actividades, estados y secuencias, modelo entidad-relación, diccionario de datos y pruebas.
 
 - [Documentación final del proyecto](ProyectoSemestral-Clinica/docs/Documentacion_Final_Clinica_Vital_HPA3_Expedientes.docx)
-- [Guía de pruebas](ProyectoSemestral-Clinica/PRUEBAS_ENTREGA.md)
+- [Presentacion Visual](ProyectoSemestral-Clinica/docs/Documentacion_Final_Clinica_Vital_HPA3_Expedientes.docx)
 - **Repositorio:** [Proyecto-Final-](https://github.com/Peters81/Proyecto-Final-).
 - **Respaldo de MySQL:** pendiente de insertar el enlace al respaldo autorizado con datos ficticios.
 - **Video explicativo:** pendiente de insertar el enlace al video del equipo.
