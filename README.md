@@ -1,4 +1,4 @@
-# 🏥 Clínica Vital — Sistema de gestión de una clínica especializada
+# 🏥 Proyecto Semestral – Clínica Vital: Sistema Web de Gestión Clínica
 
 Proyecto semestral de **Herramienta de Programación Aplicada III (HPA3)**. Clínica Vital es una aplicación web desarrollada en C# con ASP.NET Core y MySQL que permite gestionar los procesos administrativos y médicos de una clínica desde una misma plataforma, con acceso por roles, firmas digitales y control de integridad de los registros.
 
