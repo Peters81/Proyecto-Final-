@@ -3,7 +3,6 @@ using MySqlConnector;
 namespace ClinicaWeb.Datos;
 public static class Conexion
 {
-    // Cambiar aquí según el MySQL de cada compañero. La base se crea con sql/01_base.sql.
     private const string Servidor = "localhost";
     private const uint Puerto = 3306;
     private const string Base = "clinica_vital_preliminar";
