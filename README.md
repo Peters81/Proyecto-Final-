@@ -224,13 +224,13 @@ En MySQL Workbench, ingresar con una cuenta autorizada para instalar el esquema 
 | Orden | Archivo |
 | --- | --- |
 | 1 | `01_base.sql` |
-| 2 | `04_ampliacion.sql` |
-| 3 | `05_privilegios.sql` |
-| 4 | `07_actualizacion_final.sql` |
-| 5 | `08_correcciones_entrega.sql` |
-| 6 | `09_expedientes.sql` |
+| 2 | `02_ampliacion.sql` |
+| 3 | `03_privilegios.sql` |
+| 4 | `04_actualizacion_final.sql` |
+| 5 | `05_correcciones_entrega.sql` |
+| 6 | `06_expedientes.sql` |
 
-Si ya se tiene instalada la versión anterior con los scripts hasta el 08, realizar un respaldo y ejecutar únicamente `09_expedientes.sql`. No recrear la base si contiene datos que se necesitan conservar.
+Si ya se ejecutó el antiguo `08_correcciones_entrega.sql` (ahora `05_correcciones_entrega.sql`) y todavía no se instaló el módulo de expedientes, realizar un respaldo y ejecutar únicamente `06_expedientes.sql`. Si los seis scripts ya fueron aplicados, no volver a ejecutarlos solo por el cambio de nombres. No recrear la base si contiene datos que se necesitan conservar.
 
 ### 3. Configurar y ejecutar
 
@@ -270,7 +270,7 @@ Las comprobaciones se realizan con información ficticia. El archivo [PRUEBAS_EN
 La documentación técnica incluye requisitos funcionales y no funcionales, reglas de negocio, casos de uso, diagramas de clases, componentes, actividades, estados y secuencias, modelo entidad-relación, diccionario de datos y pruebas.
 
 - [Documentación final del proyecto](ProyectoSemestral-Clinica/docs/Documentacion_Final_Clinica_Vital_HPA3_Expedientes.docx)
-- [Presentacion Visual](ProyectoSemestral-Clinica/docs/Documentacion_Final_Clinica_Vital_HPA3_Expedientes.docx)
+- [Guía de pruebas](ProyectoSemestral-Clinica/PRUEBAS_ENTREGA.md)
 - **Repositorio:** [Proyecto-Final-](https://github.com/Peters81/Proyecto-Final-).
 - **Respaldo de MySQL:** pendiente de insertar el enlace al respaldo autorizado con datos ficticios.
 - **Video explicativo:** pendiente de insertar el enlace al video del equipo.
