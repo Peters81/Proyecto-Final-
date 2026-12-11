@@ -88,34 +88,6 @@ El proyecto se encuentra organizado en cuatro capas para separar las responsabil
 
 ![Diagrama de componentes y arquitectura](docs/capturas/arquitectura.png)
 
-```text
-ClinicaWebHPA3.sln
-ClinicaWeb/
-├── Program.cs
-├── Datos/
-│   ├── Conexion.cs
-│   ├── BaseDatos.cs
-│   └── PacientesRepositorio.cs
-├── Entidades/
-├── Negocio/
-│   ├── FirmaDigitalServicio.cs
-│   ├── DisponibilidadServicio.cs
-│   ├── PersonalServicio.cs
-│   ├── GestionServicio.cs
-│   ├── ExamenServicio.cs
-│   ├── ExpedienteServicio.cs
-│   ├── RevisionGlobal.cs
-│   └── ReporteServicio.cs
-├── Pages/
-├── sql/
-└── wwwroot/
-    ├── index.html
-    ├── estilos.css
-    └── app.js
-README.md
-PRUEBAS_ENTREGA.md
-```
-
 ## 🩷 Base de datos MySQL
 
 La base de datos `clinica_vital_preliminar` almacena la información del personal, pacientes, citas, turnos, pagos, exámenes, expedientes, especialidades, solicitudes y registros criptográficos. Las relaciones permiten vincular los datos clínicos y administrativos con sus responsables.
