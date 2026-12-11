@@ -1,4 +1,4 @@
-# 🏥 Clínica Vital — Sistema de gestión de una clínica especializada
+# 🏥 Proyecto Semestral – Clínica Vital: Sistema Web de Gestión Clínica
 
 Proyecto semestral de **Herramienta de Programación Aplicada III (HPA3)**. Clínica Vital es una aplicación web desarrollada en C# con ASP.NET Core y MySQL que permite gestionar los procesos administrativos y médicos de una clínica desde una misma plataforma, con acceso por roles, firmas digitales y control de integridad de los registros.
 
@@ -10,10 +10,9 @@ Proyecto semestral de **Herramienta de Programación Aplicada III (HPA3)**. Clí
 | --- | --- |
 | Universidad | Universidad Tecnológica de Panamá |
 | Facultad | Ingeniería en Sistemas Computacionales |
-| Carrera | Ingeniería de Software |
+| Carrera | Licenciarura Ingenieria Sistemas y Computacion |
 | Asignatura | Herramienta de Programación Aplicada III (1199) |
 | Grupo | 1IL133 |
-| Docente | Ana Gloria Cordero de Hernández, M.Sc. |
 | Integrantes | Cristell Peters, Alisson Lacayo y Greisy Coronado |
 | Período | II semestre de 2026 |
 
