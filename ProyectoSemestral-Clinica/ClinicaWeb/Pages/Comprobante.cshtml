@@ -1,0 +1,10 @@
+@page "/comprobante/{codigo}"
+@model ClinicaWeb.Pages.ComprobanteModel
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Clínica Vital · Comprobante</title><link rel="stylesheet" href="/estilos.css"></head>
+<body><main class="seccion"><p class="eyebrow">CLÍNICA VITAL</p><h1>Comprobante de cita</h1>
+<span class="badge @(Model.Integridad == "íntegro" ? "confirmada" : "cancelada")">@Model.Integridad</span>
+<h2>@Model.Estado</h2>
+@if (Model.Detalle is not null) { <p>@Model.Detalle</p> }
+else { <p>Para ver todas tus citas, utiliza la consulta verificada en la página principal. Este comprobante no muestra datos personales.</p> }
+<p><a href="/">Volver a Clínica Vital</a></p></main></body></html>

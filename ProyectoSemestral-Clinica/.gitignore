@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+clinica-local.db*
+clinica-preliminar.db*

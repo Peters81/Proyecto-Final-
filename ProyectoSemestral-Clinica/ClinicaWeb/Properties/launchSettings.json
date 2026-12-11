@@ -1,0 +1,13 @@
+{
+  "profiles": {
+    "ClinicaWeb - MySQL": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "applicationUrl": "http://localhost:5080",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "CLINICA_DEMO_OTP": "1"
+      }
+    }
+  }
+}

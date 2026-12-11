@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings></PropertyGroup><ItemGroup><PackageReference Include="MySqlConnector" Version="2.6.1"/><ProjectReference Include="../Entidades/Clinica.Entidades.csproj"/></ItemGroup></Project>

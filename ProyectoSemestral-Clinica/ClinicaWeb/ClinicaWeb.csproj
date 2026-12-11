@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+ <PropertyGroup><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><DefaultItemExcludes>$(DefaultItemExcludes);Datos/**;Negocio/**;Entidades/**</DefaultItemExcludes></PropertyGroup>
+ <ItemGroup><ProjectReference Include="Datos/Clinica.Datos.csproj"/><ProjectReference Include="Negocio/Clinica.Negocio.csproj"/><ProjectReference Include="Entidades/Clinica.Entidades.csproj"/><Content Include="sql/*.sql" CopyToOutputDirectory="PreserveNewest"/></ItemGroup>
+</Project>

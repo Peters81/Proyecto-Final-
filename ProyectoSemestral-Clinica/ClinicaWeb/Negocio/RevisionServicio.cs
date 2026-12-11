@@ -1,0 +1,10 @@
+using ClinicaWeb.Datos;
+using ClinicaWeb.Entidades;
+using System.Security.Cryptography;
+using System.Text.Json;
+using System.Data.Common;
+namespace ClinicaWeb.Negocio;
+public static partial class RevisionServicio
+{
+ public static object Reasignar(long actor,long id,Reasignacion d,FirmaDigitalServicio firma){var motivo=Reglas.Texto(d.Motivo,500,"motivo de reasignación");using var c=Conexion.Abrir();using var tx=c.BeginTransaction();var ci=BD.Filas(c,"SELECT ci.*,u.especialidad FROM cita ci JOIN turno t ON t.id=ci.turno_id JOIN usuario u ON u.id=t.medico_id WHERE ci.id=@i FOR UPDATE",tx,("i",id)).Single();firma.ExigirIntegro(c,tx,"cita",id);Reglas.Exigir(ci["estado"]?.ToString() is "pendiente" or "confirmada","Solo citas pendientes o confirmadas.");var t=BD.Filas(c,"SELECT t.*,u.especialidad FROM turno t JOIN usuario u ON u.id=t.medico_id WHERE t.id=@i FOR UPDATE",tx,("i",d.TurnoId)).Single();Reglas.Exigir(DisponibilidadServicio.Habilitado(c,tx,firma,Convert.ToInt64(t["medico_id"]),true)&&t["especialidad"]?.ToString()==ci["especialidad"]?.ToString()&&Convert.ToDateTime(t["inicio"])>Reglas.Ahora,"Seleccione un médico habilitado de la misma especialidad y un horario futuro.");Reglas.Exigir(BD.Filas(c,"SELECT id FROM cita WHERE cedula=@ce AND inicio=@f AND bloque=1 AND id<>@i",tx,("ce",ci["cedula"]),("f",t["inicio"]),("i",id)).Count==0,"El paciente ya tiene una cita en ese horario.");var anterior=FirmaDigitalServicio.Contenido(c,tx,"cita",id);Reglas.Exigir(BD.Ejecutar(c,"UPDATE turno SET ocupada=1 WHERE id=@i AND ocupada=0",tx,("i",d.TurnoId))==1,"Horario ocupado.");BD.Ejecutar(c,"UPDATE cita SET turno_id=@t,inicio=@f WHERE id=@i",tx,("t",d.TurnoId),("f",t["inicio"]),("i",id));BD.Ejecutar(c,"UPDATE turno SET ocupada=0 WHERE id=@i",tx,("i",ci["turno_id"]));var actual=FirmaDigitalServicio.Contenido(c,tx,"cita",id);Auditar(c,tx,firma,"cita",id,actor,"reasignar",motivo,anterior,actual);firma.Sellar(c,tx,"cita",id,actor);tx.Commit();return new{mensaje="Cita reasignada y firmada."};}
+}
