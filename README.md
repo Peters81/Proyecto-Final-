@@ -2,7 +2,7 @@
 
 Proyecto semestral de **Herramienta de Programación Aplicada III (HPA3)**. Clínica Vital es una aplicación web desarrollada en C# con ASP.NET Core y MySQL que permite gestionar los procesos administrativos y médicos de una clínica desde una misma plataforma, con acceso por roles, firmas digitales y control de integridad de los registros.
 
-![Página principal de Clínica Vital](docs/1.capturas/principal.png)
+![Página principal de Clínica Vital](docs/capturas/principal.png)
 
 ## 🩷 Información del proyecto
 
@@ -10,7 +10,7 @@ Proyecto semestral de **Herramienta de Programación Aplicada III (HPA3)**. Clí
 | --- | --- |
 | Universidad | Universidad Tecnológica de Panamá |
 | Facultad | Ingeniería en Sistemas Computacionales |
-| Carrera | Licenciarura Ingenieria Sistemas y Computacion |
+| Carrera | Licenciatura en Ingeniería de Sistemas y Computación |
 | Asignatura | Herramienta de Programación Aplicada III (1199) |
 | Grupo | 1IL133 |
 | Integrantes | Cristell Peters, Alisson Lacayo y Greisy Coronado |
@@ -86,8 +86,6 @@ El proyecto se encuentra organizado en cuatro capas para separar las responsabil
 | Datos (`Clinica.Datos`) | Conexión a MySQL, repositorios y operaciones de persistencia. |
 | Entidades (`Clinica.Entidades`) | Modelos y estructuras de información utilizados por las capas. |
 
-![Diagrama de componentes y arquitectura](docs/capturas/arquitectura.png)
-
 ## 🩷 Base de datos MySQL
 
 La base de datos `clinica_vital_preliminar` almacena la información del personal, pacientes, citas, turnos, pagos, exámenes, expedientes, especialidades, solicitudes y registros criptográficos. Las relaciones permiten vincular los datos clínicos y administrativos con sus responsables.
@@ -101,6 +99,10 @@ La base de datos `clinica_vital_preliminar` almacena la información del persona
 Se utiliza `MySqlConnector` y la clase `Conexion.cs`, ubicada en `ClinicaWeb/Datos/`. La aplicación emplea una cuenta limitada (`clinica_app`), no la cuenta `root` para sus operaciones normales.
 
 La contraseña y el usuario pueden configurarse mediante las variables de entorno `CLINICA_DB_USER` y `CLINICA_DB_PASSWORD`. Las consultas parametrizadas ayudan a prevenir la inyección SQL.
+
+![Conexión con cuenta limitada](docs/capturas/owasp_conexion.png)
+
+![Consultas parametrizadas](docs/capturas/owasp_sql.png)
 
 ## 🩷 Funcionalidades del sistema
 
@@ -138,15 +140,11 @@ Los documentos se protegen mediante firma digital y verificaciones de acceso e i
 
 ![Historial clínico y expedientes médicos](docs/capturas/expedientes.png)
 
-![Registro de anotaciones y carga de expediente PDF](docs/capturas/expediente_documento.png)
-
 ### 5. Exámenes médicos
 
 El médico puede solicitar exámenes, registrar resultados, adjuntar archivos PDF y publicar los resultados autorizados para que el paciente pueda consultarlos. Se verifica la integridad antes de permitir las operaciones protegidas.
 
 ![Solicitud y publicación de exámenes](docs/capturas/examenes_medico.png)
-
-![Resultados de exámenes desde el portal del paciente](docs/capturas/examenes_paciente.png)
 
 ### 6. Registro de pagos
 
@@ -160,15 +158,9 @@ El personal puede solicitar equipos e insumos. Administración gestiona las soli
 
 ![Solicitudes de equipos e insumos en administración](docs/capturas/insumos_admin.png)
 
-![Solicitudes propias del médico](docs/capturas/insumos_medico.png)
-
 ### 8. Reportes y exportación a Excel
 
 Administración puede consultar información de citas e ingresos y exportar reportes. Los ingresos se agrupan por especialidad, mes y año; la exportación se restringe cuando existen incidencias de integridad relevantes.
-
-![Resumen de ingresos y reportes](docs/capturas/reportes.png)
-
-![Reporte de ingresos exportado a Excel](docs/capturas/excel.png)
 
 ## 🩷 Seguridad y criptografía
 
@@ -176,7 +168,7 @@ Administración puede consultar información de citas e ingresos y exportar repo
 
 Las contraseñas se almacenan mediante PBKDF2-SHA256 con sal e iteraciones, en lugar de guardarse en texto plano. El sistema verifica las credenciales ingresadas contra el hash almacenado.
 
-![Evidencia de hash de contraseñas con datos de prueba](docs/capturas/hash.png)
+![Implementación de hash y verificación de contraseñas](docs/capturas/owasp_hash.png)
 
 ### Firmas digitales
 
@@ -184,7 +176,7 @@ Se utilizan firmas RSA y SHA-256 para comprobar el contenido de los registros pr
 
 Los registros protegidos incluyen personal firmado, citas, pagos, exámenes, solicitudes de insumos, modalidades y expedientes. Los perfiles de pacientes, horarios y especialidades no disponen de sello individual en esta versión.
 
-![Diagrama de contratos y servicios criptográficos](docs/capturas/criptografia.png)
+![Contratos e interfaces criptográficas](docs/capturas/contratos_criptograficos.png)
 
 ### Control de integridad y auditoría
 
@@ -196,12 +188,6 @@ Si un registro protegido cambia fuera de la aplicación, la verificación permit
 | Datos alterados | El contenido actual no coincide con el contenido firmado. |
 | Sin firma válida | No existe una firma verificable que respalde el registro. |
 
-![Registro con firma válida](docs/capturas/firma_valida.png)
-
-![Detección de una alteración en un registro de prueba](docs/capturas/datos_alterados.png)
-
-![Control de integridad y revisión de incidencias](docs/capturas/control_integridad.png)
-
 ### Control de acceso, OWASP, DRY y SOLID
 
 - **Control de acceso:** los permisos y la propiedad de los registros se comprueban en el backend, no solamente en la interfaz.
@@ -210,7 +196,13 @@ Si un registro protegido cambia fuera de la aplicación, la verificación permit
 - **SOLID:** se utilizan interfaces y servicios especializados, junto con la separación de responsabilidades por capas.
 - **Manejo de errores:** se presentan mensajes controlados al usuario y se conserva información técnica para diagnóstico, sin exponer secretos.
 
-![Ejemplo de validación o error controlado](docs/capturas/error_controlado.png)
+![Control de acceso por roles en C#](docs/capturas/owasp_roles.png)
+
+![Reutilización de operaciones de base de datos](docs/capturas/dry_bd.png)
+
+![Centralización de validaciones](docs/capturas/dry_reglas.png)
+
+![Manejo y registro de excepciones](docs/capturas/control_errores.png)
 
 ## 🩷 Requisitos e instalación
 
@@ -273,15 +265,13 @@ Las comprobaciones se realizan con información ficticia. El archivo [PRUEBAS_EN
 | Expediente de paciente no autorizado | Acceso rechazado. |
 | Reporte con citas o pagos no íntegros | Exportación restringida. |
 
-![Prueba de acceso a MySQL con privilegios limitados](docs/capturas/privilegios.png)
-
 ## 🩷 Documentación y enlaces de entrega
 
 La documentación técnica incluye requisitos funcionales y no funcionales, reglas de negocio, casos de uso, diagramas de clases, componentes, actividades, estados y secuencias, modelo entidad-relación, diccionario de datos y pruebas.
 
 - [Documentación final del proyecto](docs/Documentacion_Final_Clinica_Vital_HPA3_Expedientes.docx)
 - [Guía de pruebas](PRUEBAS_ENTREGA.md)
-- **Repositorio:** pendiente de insertar la URL real de GitHub.
+- **Repositorio:** [Proyecto-Final-](https://github.com/Peters81/Proyecto-Final-).
 - **Respaldo de MySQL:** pendiente de insertar el enlace al respaldo autorizado con datos ficticios.
 - **Video explicativo:** pendiente de insertar el enlace al video del equipo.
 
