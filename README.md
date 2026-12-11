@@ -2,7 +2,7 @@
 
 Proyecto semestral de **Herramienta de Programación Aplicada III (HPA3)**. Clínica Vital es una aplicación web desarrollada en C# con ASP.NET Core y MySQL que permite gestionar los procesos administrativos y médicos de una clínica desde una misma plataforma, con acceso por roles, firmas digitales y control de integridad de los registros.
 
-![Página principal de Clínica Vital](docs/capturas/principal.png)
+![Página principal de Clínica Vital](ProyectoSemestral-Clinica/docs/capturas/principal.png)
 
 ## 🩷 Información del proyecto
 
@@ -49,31 +49,31 @@ La interfaz utiliza HTML, CSS y JavaScript para presentar la información. El pr
 
 El acceso al sistema se realiza mediante credenciales. Se comprueba el estado de la cuenta y la integridad del personal firmado antes de permitir el ingreso.
 
-![Formulario de inicio de sesión](docs/capturas/login.png)
+![Formulario de inicio de sesión](ProyectoSemestral-Clinica/docs/capturas/login.png)
 
 ### Panel de administración
 
 Permite gestionar el funcionamiento de la clínica, revisar los estados de las citas, administrar el personal y consultar las incidencias de seguridad.
 
-![Panel de administración](docs/capturas/administracion.png)
+![Panel de administración](ProyectoSemestral-Clinica/docs/capturas/administracion.png)
 
 ### Panel de recepción
 
 Permite buscar pacientes, organizar citas y registrar pagos autorizados.
 
-![Panel de recepción](docs/capturas/recepcion.png)
+![Panel de recepción](ProyectoSemestral-Clinica/docs/capturas/recepcion.png)
 
 ### Panel médico
 
 El médico consulta su agenda, registra la atención, gestiona expedientes clínicos, publica resultados de exámenes y solicita insumos.
 
-![Agenda del médico](docs/capturas/medico.png)
+![Agenda del médico](ProyectoSemestral-Clinica/docs/capturas/medico.png)
 
 ### Portal del paciente
 
 El paciente consulta sus citas y resultados de exámenes sin acceder a información de otros pacientes.
 
-![Portal del paciente](docs/capturas/paciente.png)
+![Portal del paciente](ProyectoSemestral-Clinica/docs/capturas/paciente.png)
 
 ## 🩷 Arquitectura del sistema
 
@@ -90,9 +90,9 @@ El proyecto se encuentra organizado en cuatro capas para separar las responsabil
 
 La base de datos `clinica_vital_preliminar` almacena la información del personal, pacientes, citas, turnos, pagos, exámenes, expedientes, especialidades, solicitudes y registros criptográficos. Las relaciones permiten vincular los datos clínicos y administrativos con sus responsables.
 
-![Modelo entidad-relación actualizado](docs/capturas/modelo_er.png)
+![Modelo entidad-relación actualizado](ProyectoSemestral-Clinica/docs/capturas/modelo_er.png)
 
-![Base de datos en MySQL Workbench](docs/capturas/base_datos.png)
+![Base de datos en MySQL Workbench](ProyectoSemestral-Clinica/docs/capturas/base_datos.png)
 
 ### Conexión entre C# y MySQL
 
@@ -100,9 +100,9 @@ Se utiliza `MySqlConnector` y la clase `Conexion.cs`, ubicada en `ClinicaWeb/Dat
 
 La contraseña y el usuario pueden configurarse mediante las variables de entorno `CLINICA_DB_USER` y `CLINICA_DB_PASSWORD`. Las consultas parametrizadas ayudan a prevenir la inyección SQL.
 
-![Conexión con cuenta limitada](docs/capturas/owasp_conexion.png)
+![Conexión con cuenta limitada](ProyectoSemestral-Clinica/docs/capturas/owasp_conexion.png)
 
-![Consultas parametrizadas](docs/capturas/owasp_sql.png)
+![Consultas parametrizadas](ProyectoSemestral-Clinica/docs/capturas/owasp_sql.png)
 
 ## 🩷 Funcionalidades del sistema
 
@@ -110,27 +110,27 @@ La contraseña y el usuario pueden configurarse mediante las variables de entorn
 
 Administración puede registrar, consultar, editar, activar y desactivar el personal. También puede gestionar las especialidades médicas y los horarios de atención. La baja lógica permite conservar el historial de los usuarios.
 
-![Gestión del personal y firmas digitales](docs/capturas/personal.png)
+![Gestión del personal y firmas digitales](ProyectoSemestral-Clinica/docs/capturas/personal.png)
 
-![Catálogo de especialidades](docs/capturas/especialidades.png)
+![Catálogo de especialidades](ProyectoSemestral-Clinica/docs/capturas/especialidades.png)
 
 ### 2. Registro y búsqueda de pacientes
 
 El sistema permite registrar y localizar pacientes mediante sus datos de identificación. Se reutiliza el perfil existente cuando corresponde, evitando registros de identidad inconsistentes.
 
-![Listado y búsqueda de pacientes](docs/capturas/pacientes.png)
+![Listado y búsqueda de pacientes](ProyectoSemestral-Clinica/docs/capturas/pacientes.png)
 
 ### 3. Gestión de citas y disponibilidad
 
 El usuario selecciona una especialidad, médico y horario disponible. Se registran modalidades presencial y online como clasificación de la cita. La reserva no exige crear una cuenta al visitante; la identidad se comprueba mediante un código temporal.
 
-![Formulario de reserva de citas](docs/capturas/agendar_cita.png)
+![Formulario de reserva de citas](ProyectoSemestral-Clinica/docs/capturas/agendar_cita.png)
 
-![Calendario de citas y disponibilidad](docs/capturas/calendario.png)
+![Calendario de citas y disponibilidad](ProyectoSemestral-Clinica/docs/capturas/calendario.png)
 
 Las citas pueden estar pendientes, confirmadas, atendidas o canceladas. Administración puede reasignarlas a otro médico autorizado y disponible cuando corresponda.
 
-![Gestión y estados de las citas](docs/capturas/citas.png)
+![Gestión y estados de las citas](ProyectoSemestral-Clinica/docs/capturas/citas.png)
 
 ### 4. Atención y expedientes médicos
 
@@ -138,25 +138,25 @@ El médico puede consultar los pacientes relacionados con sus citas autorizadas,
 
 Los documentos se protegen mediante firma digital y verificaciones de acceso e integridad. El acceso no incluye automáticamente el historial de otros médicos.
 
-![Historial clínico y expedientes médicos](docs/capturas/expedientes.png)
+![Historial clínico y expedientes médicos](ProyectoSemestral-Clinica/docs/capturas/expedientes.png)
 
 ### 5. Exámenes médicos
 
 El médico puede solicitar exámenes, registrar resultados, adjuntar archivos PDF y publicar los resultados autorizados para que el paciente pueda consultarlos. Se verifica la integridad antes de permitir las operaciones protegidas.
 
-![Solicitud y publicación de exámenes](docs/capturas/examenes_medico.png)
+![Solicitud y publicación de exámenes](ProyectoSemestral-Clinica/docs/capturas/examenes_medico.png)
 
 ### 6. Registro de pagos
 
 El pago se registra únicamente cuando la cita ha sido atendida, su integridad es válida y no tiene un pago previo que impida la operación. El importe debe ser válido y el registro queda protegido mediante firma digital.
 
-![Registro de pago de una cita atendida](docs/capturas/pago.png)
+![Registro de pago de una cita atendida](ProyectoSemestral-Clinica/docs/capturas/pago.png)
 
 ### 7. Equipos e insumos
 
 El personal puede solicitar equipos e insumos. Administración gestiona las solicitudes, aprueba o rechaza con justificación cuando corresponde y registra la recepción. Los médicos y recepcionistas solo pueden consultar sus propias solicitudes.
 
-![Solicitudes de equipos e insumos en administración](docs/capturas/insumos_admin.png)
+![Solicitudes de equipos e insumos en administración](ProyectoSemestral-Clinica/docs/capturas/insumos_admin.png)
 
 ### 8. Reportes y exportación a Excel
 
@@ -168,7 +168,7 @@ Administración puede consultar información de citas e ingresos y exportar repo
 
 Las contraseñas se almacenan mediante PBKDF2-SHA256 con sal e iteraciones, en lugar de guardarse en texto plano. El sistema verifica las credenciales ingresadas contra el hash almacenado.
 
-![Implementación de hash y verificación de contraseñas](docs/capturas/owasp_hash.png)
+![Implementación de hash y verificación de contraseñas](ProyectoSemestral-Clinica/docs/capturas/owasp_hash.png)
 
 ### Firmas digitales
 
@@ -176,7 +176,7 @@ Se utilizan firmas RSA y SHA-256 para comprobar el contenido de los registros pr
 
 Los registros protegidos incluyen personal firmado, citas, pagos, exámenes, solicitudes de insumos, modalidades y expedientes. Los perfiles de pacientes, horarios y especialidades no disponen de sello individual en esta versión.
 
-![Contratos e interfaces criptográficas](docs/capturas/contratos_criptograficos.png)
+![Contratos e interfaces criptográficas](ProyectoSemestral-Clinica/docs/capturas/contratos_criptograficos.png)
 
 ### Control de integridad y auditoría
 
@@ -196,13 +196,13 @@ Si un registro protegido cambia fuera de la aplicación, la verificación permit
 - **SOLID:** se utilizan interfaces y servicios especializados, junto con la separación de responsabilidades por capas.
 - **Manejo de errores:** se presentan mensajes controlados al usuario y se conserva información técnica para diagnóstico, sin exponer secretos.
 
-![Control de acceso por roles en C#](docs/capturas/owasp_roles.png)
+![Control de acceso por roles en C#](ProyectoSemestral-Clinica/docs/capturas/owasp_roles.png)
 
-![Reutilización de operaciones de base de datos](docs/capturas/dry_bd.png)
+![Reutilización de operaciones de base de datos](ProyectoSemestral-Clinica/docs/capturas/dry_bd.png)
 
-![Centralización de validaciones](docs/capturas/dry_reglas.png)
+![Centralización de validaciones](ProyectoSemestral-Clinica/docs/capturas/dry_reglas.png)
 
-![Manejo y registro de excepciones](docs/capturas/control_errores.png)
+![Manejo y registro de excepciones](ProyectoSemestral-Clinica/docs/capturas/control_errores.png)
 
 ## 🩷 Requisitos e instalación
 
@@ -253,7 +253,7 @@ Las claves locales de firma y Data Protection se almacenan fuera de MySQL, en `%
 
 ## 🩷 Pruebas del sistema
 
-Las comprobaciones se realizan con información ficticia. El archivo [PRUEBAS_ENTREGA.md](PRUEBAS_ENTREGA.md) contiene los pasos y los resultados esperados para las validaciones finales. Las capturas deben corresponder a pruebas efectivamente ejecutadas.
+Las comprobaciones se realizan con información ficticia. El archivo [PRUEBAS_ENTREGA.md](ProyectoSemestral-Clinica/PRUEBAS_ENTREGA.md) contiene los pasos y los resultados esperados para las validaciones finales. Las capturas deben corresponder a pruebas efectivamente ejecutadas.
 
 | Prueba | Resultado esperado |
 | --- | --- |
@@ -269,8 +269,8 @@ Las comprobaciones se realizan con información ficticia. El archivo [PRUEBAS_EN
 
 La documentación técnica incluye requisitos funcionales y no funcionales, reglas de negocio, casos de uso, diagramas de clases, componentes, actividades, estados y secuencias, modelo entidad-relación, diccionario de datos y pruebas.
 
-- [Documentación final del proyecto](docs/Documentacion_Final_Clinica_Vital_HPA3_Expedientes.docx)
-- [Guía de pruebas](PRUEBAS_ENTREGA.md)
+- [Documentación final del proyecto](ProyectoSemestral-Clinica/docs/Documentacion_Final_Clinica_Vital_HPA3_Expedientes.docx)
+- [Guía de pruebas](ProyectoSemestral-Clinica/PRUEBAS_ENTREGA.md)
 - **Repositorio:** [Proyecto-Final-](https://github.com/Peters81/Proyecto-Final-).
 - **Respaldo de MySQL:** pendiente de insertar el enlace al respaldo autorizado con datos ficticios.
 - **Video explicativo:** pendiente de insertar el enlace al video del equipo.
