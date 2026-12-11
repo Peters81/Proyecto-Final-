@@ -10,10 +10,9 @@ Proyecto semestral de **Herramienta de Programación Aplicada III (HPA3)**. Clí
 | --- | --- |
 | Universidad | Universidad Tecnológica de Panamá |
 | Facultad | Ingeniería en Sistemas Computacionales |
-| Carrera | Ingeniería de Software |
+| Carrera | Licenciarura Ingenieria Sistemas y Computacion |
 | Asignatura | Herramienta de Programación Aplicada III (1199) |
 | Grupo | 1IL133 |
-| Docente | Ana Gloria Cordero de Hernández, M.Sc. |
 | Integrantes | Cristell Peters, Alisson Lacayo y Greisy Coronado |
 | Período | II semestre de 2026 |
 
